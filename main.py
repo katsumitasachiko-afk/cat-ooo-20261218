@@ -1,56 +1,64 @@
-#!/usr/bin/env python3
-"""Cat's Out of Office - writes the contest entry to entry.txt.
+"""Generate the Make Fun out-of-office entry file deterministically."""
 
-The output directory is taken from MAKEFUN_OUTPUT_DIR, falling back to /output.
-The entry is one single line: the out-of-office auto-reply a cat sets up while
-its owner is away on vacation.
-"""
+from __future__ import annotations
 
-import hashlib
 import os
 from pathlib import Path
 
-GATE_MAX = 200
-TARGET_MIN = 150
-TARGET_MAX = 196
-WORD_MIN = 26
-WORD_MAX = 38
-
-# Final entry: 186 chars on the line, 187 including the trailing newline, 31 words.
 ENTRY = (
-    "Out of office: my human is on vacation. I am auditioning her "
-    "replacements; three shortlisted, references checked. The tall one "
-    "passed the lap trial. His toothbrush is already in our cup."
+    "Out of office: I am the cat, and the owner is away on vacation. "
+    "I am interviewing 12 applicants to be the new human; the frontrunner "
+    "has already moved her toothbrush into my cabinet.\n"
 )
+
+GATE_CHARACTERS = 200
+TARGET_MIN_CHARACTERS = 150
+TARGET_MAX_CHARACTERS = 196
+TARGET_MIN_WORDS = 26
+TARGET_MAX_WORDS = 38
+
+
+def count_words(text: str) -> int:
+    """Count whitespace-delimited words in the submitted line."""
+    return len(text.split())
+
+
+def validate_entry(text: str) -> None:
+    """Enforce the competition's character, word, and single-line gates."""
+    assert text.endswith("\n"), "entry must end with one newline"
+    assert text.count("\n") == 1, "entry must contain exactly one line"
+    assert "\r" not in text, "entry must use LF line endings"
+    assert len(text) <= GATE_CHARACTERS, "entry exceeds the hard character gate"
+    assert (
+        TARGET_MIN_CHARACTERS <= len(text) <= TARGET_MAX_CHARACTERS
+    ), "entry misses the target character band"
+    words = count_words(text)
+    assert TARGET_MIN_WORDS <= words <= TARGET_MAX_WORDS, "entry misses the word band"
+    text.encode("utf-8")
+
+
+def write_entry(output_path: Path, text: str) -> None:
+    """Write exact UTF-8 bytes, then verify the single-line file on disk."""
+    expected = text.encode("utf-8")
+    with output_path.open("wb") as output_file:
+        output_file.write(expected)
+    written = output_path.read_bytes()
+    assert written == expected, "entry.txt differs from the validated entry"
+    assert written.endswith(b"\n"), "entry.txt must end with one newline"
+    assert written.count(b"\n") == 1, "entry.txt must contain exactly one line"
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry source must be one line"
-    text = ENTRY + "\n"
-
-    # Hard gate: 1-200 characters, one line only.
-    assert 1 <= len(text) <= GATE_MAX, (
-        f"char count {len(text)} outside 1-{GATE_MAX} gate"
+    """Write entry.txt under MAKEFUN_OUTPUT_DIR, or /output by default."""
+    validate_entry(ENTRY)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    write_entry(output_path, ENTRY)
+    print(
+        f"wrote {output_path}: {len(ENTRY)} characters including newline, "
+        f"{count_words(ENTRY)} words"
     )
-    assert text.count("\n") == 1 and text.endswith("\n"), "entry must be one line"
-    words = len(text.split())
-    assert WORD_MIN <= words <= WORD_MAX, (
-        f"word count {words} outside {WORD_MIN}-{WORD_MAX}"
-    )
-    # Target band from the brief: 150-196 chars incl newline (0.75-0.98x gate).
-    assert TARGET_MIN <= len(text) <= TARGET_MAX, (
-        f"char count {len(text)} outside {TARGET_MIN}-{TARGET_MAX} target band"
-    )
-
-    path = out_dir / "entry.txt"
-    path.write_text(text, encoding="utf-8")
-    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    print(f"wrote {path}")
-    print(f"entry={ENTRY}")
-    print(f"words={words} chars_line={len(ENTRY)} chars_incl_newline={len(text)}")
-    print(f"sha256={digest}")
 
 
 if __name__ == "__main__":

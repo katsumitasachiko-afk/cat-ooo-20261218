@@ -1,74 +1,61 @@
-# RESEARCH — Cat's Out of Office
-
-Competition slug: u-geanvitor1-cat-s-out-of-office-aa7fccc5
-Session: builder session, 2026-12-17/18. Every fact below comes from the task brief. No browsing, fetching, or online verification was performed or is required.
+# Research: Out-of-Office Cat
 
 ## 1. Requirements and gate
 
-- Deliverable: a program (`main.py`, Python stdlib only, deterministic, no network) that writes `entry.txt` into the directory named by the `MAKEFUN_OUTPUT_DIR` environment variable, falling back to `/output`. The program must create the output directory if missing and write UTF-8.
-- Entry content: ONE short funny line — the out-of-office email auto-reply a cat sets up while its owner is away on vacation. Single line only, no subject line, no signature block.
-- Gate (from resolution): UTF-8 text, 1–200 characters including the trailing newline, one line, valid column. Hard upper bound 200 chars incl newline.
-- Target length stated as 0.75–0.98x of the gate: 150–196 characters including the newline. The entry must land inside this band, plus the word band 26–38 words for the one line.
-- Compliance before submission: char count (incl newline) and word count are computed, stated in the build reply, and asserted inside `main.py` against both the gate and the target band.
+This is a single-entry competition task. The final submitted line is an out-of-office email auto-reply written by a cat whose owner is away on vacation. The line must be deadpan, clearly on-subject, funny rather than merely cute, and recognizably feline. It should land its joke quickly and cleanly instead of building a long setup.
 
-## 2. Field, blind viewing, title saturation (honest accounting)
+The hard gate is 200 characters maximum, including the final newline. I will target 150–196 characters including that newline. Numerically, that is 0.75–0.98 times the 200-character gate. The target word band is 26–38 words, so the chosen line must have at least 26 and at most 38 words under whitespace tokenization. The file must be one physical line of valid UTF-8, and the newline is included in the byte/character budget.
 
-- Field size: 585 submissions, judged pairwise. The board is hidden and contents are withheld; only rival TITLES are readable. Current rank: unknown (board hidden). I have not read, and do not claim to have read, any rival contents, rankings, or winners. The only competitive data used here are the coordinator's title-saturation counts and the judge brief.
-- Title saturation counted by the coordinator over all 585 titles: knocked 29; acting 28; in charge 28; tuna 18; treat 20; sunbeam 20; nap 23; promoted 19; manager 21; keyboard 11; biscuit (as a name) 10; bowl 10; fridge 8; box 24; 3 a.m. 13; filed 17; rug 6; warm chair; warm laptop; can opener; dog 9.
-- Saturation check (written, chosen entry against the full list): the chosen line contains none of knocked/desk, acting/in charge/promoted/manager, tuna/treat/bowl, sunbeam/nap, keyboard, filed/rug, warm chair/laptop, can opener/fridge, box, dog, 3 a.m., biscuit. It instead uses territory the coordinator marks as fresh (0–1 occurrences in titles): replacement/audition vocabulary (auditioning, replacements, shortlisted) and toothbrush.
-- Winner pattern inferred from the judge brief only (not from any hidden data): entries that (a) read unmistakably as the on-subject auto-reply early, (b) produce a real laugh through situation rather than pun, (c) keep a cat's priorities and self-importance rather than generic office-worker voice, (d) pay off cleanly inside one line, (e) avoid stock cat jokes.
+The strongest brief-provided angle is to treat the cat as the owner of the correspondence and as the person conducting an audition for a replacement human. That keeps the joke inside the vacation/out-of-office situation, gives the cat authority it has not earned, and supplies a feline social hierarchy. The line should use one concrete applicant count, then end with a visible domestic act by the leader: that person has already moved a toothbrush into the cat's cabinet. The act is more effective than an abstract claim because it can be pictured immediately. It also gives the cat territorial pride through “my cabinet.”
 
-## 3. Rules
+The line will not use a time marker as its only number. Its sole anchor is the number of applicants. There will be no calculation, tally, schedule, ledger, or multi-number accounting. The punchline will arrive in the final clause and will not require a sequence of deductions.
 
-- Force_Last: the latest submitted entry is the one that counts, so iterating and rewriting is safe until the deadline.
-- Quota: 5 submissions per day per competition.
-- Blind rounds: 3; the next blind round is 2026-12-18T10:26Z.
-- Tournament format: Swiss, 3 rounds, plus a playoff of the top 10.
-- Tie-break: smaller text wins first, then earlier receipt.
+## 2. Field, rank, and saturation analysis
 
-## 4. Judge criteria (quoted in order, binding)
+The field is reported as 5,623 submissions. The task is being judged pairwise in order, in blind rounds; the current submission’s rank may be represented by the linked badge, but no rank value has been supplied here. No claim is made that any rank has been observed. Rival titles are visible only as titles, and winning contents are withheld. I therefore cannot honestly infer anything from reading winners, and no such reading is asserted.
 
-1. "is the out-of-office auto-reply a cat sets up for its owner away on vacation (off-subject loses to any on-subject)"
-2. "genuinely funny, real laugh/sharp smile not mild pun"
-3. "sounds like a cat wrote it (feline habits/priorities/self-importance, not generic office worker)"
-4. "lands joke quickly in one line, pays off cleanly"
-5. "fresh/surprising, not stock cat joke"
+The supplied saturation counts, out of 5,623 submissions, are: “in charge” 314; “knocked” 265; “management” 257; “promoted” 161; “acting” 154; “sunbeam” 151; “manager” 146; “tuna” 144; “keyboard” 140; “treat” 119; “filed” 104; “warm” 89; “bowl” 84; “nap/naps” 151 occurrences implied by the brief's cluster listing; “fridge”; “box”; “rug”; and “3am.” The latter named clusters have no numeric count in the brief, so none is invented.
 
-Ordering matters: criterion 1 is a gate — off-subject loses to any on-subject — so the first half of the line must establish the auto-reply and the owner's absence before any joke lands.
+Saturation check: the final line avoids all of those saturated title clusters entirely. In particular, it does not use an office-hierarchy cliché about being in charge, being knocked, management, promotion, acting, or a manager. It also avoids the common cat props and routines named by the brief: sunbeam, tuna, keyboard, treat, bowl, nap, fridge, box, rug, and 3am. The toothbrush and cabinet are specific domestic details rather than one of the listed recurring cat setups.
 
-## 5. Candidates, scoring vs criteria 1–2 first, editorial risk, choice
+From the judge brief alone, the likely winning pattern is not a generic “cat says something about itself” line. Pairwise judging rewards, in order, an unmistakably on-subject vacation auto-reply, then a genuinely funny premise with a sharp payoff, then feline voice and priorities, then speed and cleanliness, and finally freshness. A winner should therefore make the premise understandable in the opening clause, make the cat's authority comic rather than merely stated, and reserve a concrete reversal for the end. This is an inference from the rubric, not a report about hidden winning entries.
 
-Candidate A (chosen):
+## 3. Competition rules
 
-Out of office: my human is on vacation. I am auditioning her replacements; three shortlisted, references checked. The tall one passed the lap trial. His toothbrush is already in our cup.
+The visible rule set includes Force_Last, a quota of five entries per day, blind rounds, Swiss plus playoff progression, and the tie rule that the smaller text wins. These constraints mean a marginal length advantage must never replace a stronger joke, but it can settle a genuine tie after the judging criteria have been addressed. Force_Last also argues for making one carefully edited line rather than accumulating several near-duplicate jokes. The daily quota is respected by creating one entry only. No git operation or submission is performed as part of this task.
 
-- Continuation note: the em-dash was swapped for a semicolon so the entry is pure ASCII and the character count equals the byte count, removing any gate-counting ambiguity. Verified counts before writing `main.py`: 186 chars on the line, 187 including the trailing newline, 31 words — inside the 150-196 char band (0.935x gate) and the 26-38 word band. Anchor numbers: exactly one ("three" shortlisted); no ledger arithmetic; no name-and-money cost; final clause is a visible state (toothbrush already in the cup), not a plan.
+The implementation should be deterministic and standard-library-only. It will create the selected output directory if necessary, write exactly one UTF-8 line with one trailing newline, and verify both the gate and the word band. Running it repeatedly should produce byte-identical output. The README will show the exact submitted line and only the three specified linked badges, with no substitute badge service.
 
-- Criterion 1 first: the opening sentence is the auto-reply itself and names the owner's absence (Out of office: my human is on vacation). PASS — on-subject inside the first half.
-- Criterion 2 next: the laugh is situational, not a pun — the cat has converted the owner's absence into a hiring process it personally conducts, and the final clause shows a candidate already moved in (his toothbrush sitting in the household cup). PASS.
-- Criterion 3: feline priorities throughout — the lap trial as the decisive audition stage, humans identified only as "the tall one", the cup treated as communal property. PASS.
-- Criterion 4: subject established in sentence one, one concrete number ("three"), escalation lands in the final clause. PASS.
-- Criterion 5: auditioning/shortlist/toothbrush territory is fresh; no saturated cluster touched. PASS.
-- Editorial risk (risk = veto/revise): "lap trial" flirts with generic cat-and-lap imagery; revised from a cuter phrasing to a formal stage name so it reads as one step of the process the cat is running, procedural rather than cute. Risk accepted, low.
+## 4. Judge criteria, in binding order
 
-Candidate B (rejected):
+1. “the out-of-office auto-reply a cat sets up for owner away on vacation (off-subject loses)”
+2. “genuinely funny, real laugh/sharp smile not mild pun”
+3. “sounds like a cat (feline habits/priorities/self-importance), not generic office worker”
+4. “lands joke quickly in one line, clean payoff”
+5. “fresh, not stock cat joke”
 
-Out of office: my human is on vacation. Three humans applied to replace her; the tall one passed his probation. His toothbrush is already in our cup.
+Criterion 1 is a veto, not a point to trade away. The opening must explicitly identify the auto-reply and the cat's owner being away on vacation. Criterion 2 requires a comic premise that earns a real laugh or sharp smile; cute wording, a mild pun, or mere anthropomorphism is insufficient. Criterion 3 requires feline habits, priorities, or self-importance in the voice. Criterion 4 favors an early setup and a direct final payoff, with no explanatory tail. Criterion 5 asks for a less predictable idea than the crowded title clusters.
 
-- Criterion 1: PASS — auto-reply and absence in the first half.
-- Criterion 2: WEAK — the middle beat is thin; no process the cat visibly controls, so the smile is milder and the joke arrives late. Editorial risk: revise to restore the audition beat the cat conducts itself.
+## 5. Candidate comparison and editorial decision
 
-Candidate C (rejected):
+Scoring here uses criteria 1 and 2 first, because criterion 1 is an off-subject veto and criterion 2 is the main quality threshold. Criterion 1 is marked pass/fail; criterion 2 is rated weak, viable, or strong. Only viable candidates proceed to a secondary comparison.
 
-Out of office: my human is on vacation. Applicants to replace her: two remain. The tall one napped on his reference letter, so he is essentially hired.
+Candidate A — “Out of office: I am the cat, and the owner is away on vacation. I am interviewing 12 applicants to be the new human; the frontrunner has already moved her toothbrush into my cabinet.” Criterion 1: pass, because it announces the auto-reply, identifies the cat, and states the vacation situation in the first sentence. Criterion 2: strong; interviewing a replacement human is a reversal of the expected office hierarchy, and the toothbrush invasion supplies a crisp visual punchline. Editorial risk: low. The phrase “new human” could sound mildly stilted, so the simpler wording is retained. Another risk is confusing “interviewing” with hiring, but the final visible act makes the joke legible. The one number is tied to a concrete pool of applicants, not a time marker.
 
-- Criterion 1: PASS.
-- Criterion 2: BORDERLINE — "essentially hired" tells the verdict instead of showing a consequence, and "napped" pulls toward the saturated nap cluster (23 titles). Editorial risk: VETO — telling-not-showing plus saturation.
+Candidate B — “Out of office: while the owner is away on vacation, I, the cat, am reviewing 12 possible replacements; the leading applicant has already moved her toothbrush into my cabinet.” Criterion 1: pass, since the vacation and cat are explicit, although “out of office” is only a label rather than a sentence spoken with confidence. Criterion 2: viable; the replacement idea remains strong, but “reviewing possible replacements” sounds more like a generic administrator, and “leading applicant” is stiffer than “frontrunner.” Editorial risk: medium. The cat sounds like it is doing paperwork rather than making territorial decisions, which weakens criterion 3 and could flatten criterion 2.
 
-Choice reason: A is not chosen for being shortest or sweetest. B is shorter but thinner; A was chosen on criteria coverage — it satisfies criterion 1 in the first half, runs exactly one concrete number ("three" shortlisted) through business the cat conducts itself (auditioning replacements, checking references), and pays off with a small concrete visible consequence (a candidate passed a stage and an object of his already sits in the cup). Deadpan self-importance throughout; max 2 anchor numbers (only 1 used: three); no ledger arithmetic; no name-and-money cost; no mapping steps; final clause is a visible state, not a plan.
+Candidate C — “Out of office: I am the cat, temporarily answering while the owner vacations; 12 humans are auditioning to replace me, and the favorite has already moved her toothbrush into my cabinet.” Criterion 1: pass. Criterion 2: weak-to-viable; having humans replace the cat is conceptually surprising, but it contradicts the requested replacement-human direction and creates needless interpretive work. Editorial risk: high. The joke may read as a role swap rather than a clear cat-led audition, and the final clause is less connected to the premise. It should be rejected despite its potentially unusual wording.
 
-Implementation note: `main.py` (written next) embeds the chosen line verbatim, asserts the gate (1–200 chars incl newline), the target band (150–196 incl newline) and the word band (26–38), keeps the entry to a single line, creates the output directory, and writes UTF-8 with a trailing newline.
+Candidate D — “Out of office: the owner is vacationing and I, the cat, have scheduled 12 candidate interviews; the frontrunner has already moved her toothbrush into my cabinet.” Criterion 1: pass. Criterion 2: viable, with a good physical punchline. Editorial risk: medium. “Scheduled” makes the line read like a generic office worker with a calendar, weakening the feline voice. The idea lacks Candidate A's direct declaration of who is answering the mail.
 
-3-word angle: auditioning replacement humans
-Criterion 1: "is the out-of-office auto-reply a cat sets up for its owner away on vacation" -> Out of office: my human is on vacation
-Criterion 2: "genuinely funny, real laugh/sharp smile not mild pun" -> The tall one passed the lap trial. His toothbrush is already in our cup.
+The choice is Candidate A. It wins on the two threshold criteria: it passes the off-subject veto immediately and has the clearest comic reversal plus concrete visual payoff. It also sounds most feline because the cat claims the role of interviewer, defines the applicants as replacement humans, and treats the cabinet as “my” territory. Candidate B and Candidate D are rejected as more administrative; Candidate C is rejected for conceptual confusion. The choice is not based on being shortest or sweetest: Candidate A's structure, first-person authority, and final territorial escalation make it the strongest editorial choice.
+
+The selected final line is:
+
+Out of office: I am the cat, and the owner is away on vacation. I am interviewing 12 applicants to be the new human; the frontrunner has already moved her toothbrush into my cabinet.
+
+It uses one anchor number, 12. The final clause is a visible action with a household privilege implied: the frontrunner has already installed her toothbrush in the cat's cabinet. There is no ledger arithmetic or mapping sequence. The line is intended to be verified for both characters including newline and word count before the implementation is written.
+
+3-word angle: replacement human audition
+Criterion 1: on-subject -> Out of office:
+Criterion 2: concrete escalation -> moved her toothbrush into my cabinet
